@@ -1,0 +1,33 @@
+///RETRUN MOST OCURING WORLD IMP QUESTION FOR INTERVIEW
+#include<iostream>
+#include<vector>
+#include<unordered_map>
+#include<sstream>
+#include<string>
+ using namespace std;
+ int main(){
+     string word="My name is Harsh, last name is Sharma is";
+     string temp;
+     stringstream ss(word);
+     vector<string>v;
+     unordered_map<string,int>mp;
+     while(ss >> temp){
+    // cout<<temp<<endl;
+    v.push_back(temp);
+ }
+// for(auto x: v) cout<<x<<endl;
+for(auto x : v){
+    mp[x]++;
+}
+string max="";
+int freq=-1;
+int maxfreq=-1;
+for(auto x: mp){
+     freq=x.second;
+     if(freq > maxfreq){
+      maxfreq=freq;
+      max=x.first;
+}
+ }
+ cout<<max<<" occurs"<<" "<<maxfreq<<" "<< "times";
+ }
